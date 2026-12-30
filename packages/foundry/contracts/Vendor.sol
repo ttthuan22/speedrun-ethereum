@@ -13,6 +13,9 @@ contract Vendor is Ownable {
     error InvalidEthAmount();
     error InsufficientVendorTokenBalance(uint256 available, uint256 required);
 
+    //Checkpoint 3
+    error EthTransferFailed(address to, uint256 amount);
+
 
     //////////////////////
     /// State Variables //
@@ -54,7 +57,11 @@ contract Vendor is Ownable {
         emit BuyTokens(msg.sender, msg.value, tokensOut);
     }
 
-    function withdraw() public onlyOwner { }
+    function withdraw() public onlyOwner { 
+        uint256 amount = address(this).balance;
+        (bool ok, ) = msg.sender.call{ value: amount }("");
+        if (!ok) revert EthTransferFailed(msg.sender, amount);
+    }
 
     function sellTokens(uint256 amount) public { }
 }
