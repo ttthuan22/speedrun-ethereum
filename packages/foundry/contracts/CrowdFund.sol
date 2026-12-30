@@ -8,7 +8,9 @@ contract CrowdFund {
     /// Errors //////
     /////////////////
 
-    // Errors go here...
+    // Checkpoint 2
+    error NotOpenToWithdraw();
+    error WithdrawTransferFailed(address to, uint256 amount);
 
     //////////////////////
     /// State Variables //
@@ -19,10 +21,14 @@ contract CrowdFund {
     // Checkpoint 1
     mapping(address => uint256) public balances;
 
+    // Checkpoint 2
+    bool public openToWithdraw;
+
+
     ////////////////
     /// Events /////
     ////////////////
-
+    
     // Checkpoint 1
     event Contribution(address, uint256);
 
@@ -47,12 +53,20 @@ contract CrowdFund {
     ///////////////////
 
     // Checkpoint 1
-    function contribute() public payable {
+    function contribute() public payable { 
         balances[msg.sender] += msg.value;
         emit Contribution(msg.sender, msg.value);
     }
 
-    function withdraw() public { }
+    function withdraw() public { 
+        if (!openToWithdraw) revert NotOpenToWithdraw();
+
+        uint256 refund = balances[msg.sender];
+        balances[msg.sender] = 0;
+
+        (bool ok, ) = msg.sender.call{ value: refund }("");
+        if (!ok) revert WithdrawTransferFailed(msg.sender, refund);
+    }
 
     function execute() public { }
 
