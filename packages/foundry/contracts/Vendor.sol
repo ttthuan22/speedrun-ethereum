@@ -16,6 +16,9 @@ contract Vendor is Ownable {
     //Checkpoint 3
     error EthTransferFailed(address to, uint256 amount);
 
+    //Checkpoint 4
+    error InvalidTokenAmount();
+    error InsufficientVendorEthBalance(uint256 available, uint256 required);
 
     //////////////////////
     /// State Variables //
@@ -32,6 +35,9 @@ contract Vendor is Ownable {
 
     //Checkpoint 2
     event BuyTokens(address indexed buyer, uint256 amountOfETH, uint256 amountOfTokens);
+
+    // Checkpoint 4
+    event SellTokens(address indexed seller, uint256 amountOfTokens, uint256 amountOfETH);
 
     ///////////////////
     /// Constructor ///
@@ -55,13 +61,27 @@ contract Vendor is Ownable {
 
         yourToken.transfer(msg.sender, tokensOut);
         emit BuyTokens(msg.sender, msg.value, tokensOut);
-    }
+    }  
 
+    //Checkpoint 3
     function withdraw() public onlyOwner { 
         uint256 amount = address(this).balance;
         (bool ok, ) = msg.sender.call{ value: amount }("");
         if (!ok) revert EthTransferFailed(msg.sender, amount);
     }
 
-    function sellTokens(uint256 amount) public { }
+    //Checkpoint 4
+    function sellTokens(uint256 amount) external { 
+        if (amount == 0) revert InvalidTokenAmount();
+
+        uint256 ethOut = amount / tokensPerEth;
+        uint256 vendorEthBalance = address(this).balance;
+        if (vendorEthBalance < ethOut) revert InsufficientVendorEthBalance(vendorEthBalance, ethOut);
+
+        yourToken.transferFrom(msg.sender, address(this), amount);
+        (bool ok,) = msg.sender.call{value: ethOut}("");
+        if (!ok) revert EthTransferFailed(msg.sender, ethOut);
+
+        emit SellTokens(msg.sender, amount, ethOut);
+    }
 }
