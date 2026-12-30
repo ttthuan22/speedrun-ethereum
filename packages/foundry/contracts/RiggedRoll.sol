@@ -13,6 +13,9 @@ contract RiggedRoll is Ownable {
     error NotEnoughETH(uint256 required, uint256 available);
     error NotWinningRoll(uint256 roll);
 
+    //Checkpoint 3
+    error InsufficientBalance(uint256 requested, uint256 available);
+
     //////////////////////
     /// State Variables //
     //////////////////////
@@ -31,6 +34,7 @@ contract RiggedRoll is Ownable {
     /// Functions /////
     ///////////////////
 
+    //Checkpoint 2
     function riggedRoll() external {
         uint256 required = 0.002 ether;
         uint256 available = address(this).balance;
@@ -47,4 +51,12 @@ contract RiggedRoll is Ownable {
     }
 
     receive() external payable {}
+
+    //Checkpoint 3
+    function withdraw(address _addr, uint256 _amount) external onlyOwner {
+        uint256 available = address(this).balance;
+        if (_amount > available) revert InsufficientBalance(_amount, available);
+        (bool success, ) = payable(_addr).call{value: _amount}("");
+        require(success, "Withdraw failed");
+    }
 }
