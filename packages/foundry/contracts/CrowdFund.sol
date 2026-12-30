@@ -16,11 +16,15 @@ contract CrowdFund {
 
     FundingRecipient public fundingRecipient;
 
+    // Checkpoint 1
+    mapping(address => uint256) public balances;
+
     ////////////////
     /// Events /////
     ////////////////
 
-    // Events go here...
+    // Checkpoint 1
+    event Contribution(address, uint256);
 
     ///////////////////
     /// Modifiers /////
@@ -42,7 +46,11 @@ contract CrowdFund {
     /// Functions /////
     ///////////////////
 
-    function contribute() public payable { }
+    // Checkpoint 1
+    function contribute() public payable {
+        balances[msg.sender] += msg.value;
+        emit Contribution(msg.sender, msg.value);
+    }
 
     function withdraw() public { }
 
