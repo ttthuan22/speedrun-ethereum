@@ -12,6 +12,10 @@ contract CrowdFund {
     error NotOpenToWithdraw();
     error WithdrawTransferFailed(address to, uint256 amount);
 
+    // Checkpoint 3
+    error TooEarly(uint256 deadline, uint256 currentTimestamp);
+
+
     //////////////////////
     /// State Variables //
     //////////////////////
@@ -23,6 +27,10 @@ contract CrowdFund {
 
     // Checkpoint 2
     bool public openToWithdraw;
+
+    // Checkpoint 3
+    uint256 public deadline = block.timestamp + 30 seconds;
+    uint256 public constant threshold = 1 ether;
 
 
     ////////////////
@@ -58,6 +66,7 @@ contract CrowdFund {
         emit Contribution(msg.sender, msg.value);
     }
 
+    // Checkpoint 2
     function withdraw() public { 
         if (!openToWithdraw) revert NotOpenToWithdraw();
 
@@ -68,7 +77,17 @@ contract CrowdFund {
         if (!ok) revert WithdrawTransferFailed(msg.sender, refund);
     }
 
-    function execute() public { }
+    // Checkpoint 3
+    function execute() public { 
+        if (block.timestamp <= deadline) revert TooEarly(deadline, block.timestamp);
+
+        uint256 raised = address(this).balance;
+        if (raised < threshold) {
+            openToWithdraw = true;
+        } else {
+            fundingRecipient.complete{ value: raised }();
+        }
+    }
 
     receive() external payable { }
 
@@ -76,7 +95,9 @@ contract CrowdFund {
     /// View Functions /////
     ////////////////////////
 
+    //Checkpoint 3
     function timeLeft() public view returns (uint256) {
-        return 0;
+        if (block.timestamp >= deadline) return 0;
+        return deadline - block.timestamp;
     }
 }
