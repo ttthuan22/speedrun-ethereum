@@ -15,7 +15,7 @@ export const DEFAULT_ALCHEMY_API_KEY = "alch_POFG1pxL3l8M1WB7WHNS-";
 
 const scaffoldConfig = {
   // The networks on which your DApp is live
-  targetNetworks: [chains.foundry],
+  targetNetworks: [chains.sepolia],
   // The interval (in ms) at which your front-end polls the RPC servers for new data.
   // It also sets how often a contract that was not found is checked again, on every network.
   // Other polling on the local network ignores it and uses viem's default (4000).
@@ -40,7 +40,7 @@ const scaffoldConfig = {
   // - "localNetworksOnly": only show when all target networks are local (hardhat/anvil)
   // - "allNetworks": show on any configured target networks
   // - "disabled": completely disable
-  burnerWalletMode: "localNetworksOnly",
+  burnerWalletMode: "allNetworks",
 } as const satisfies ScaffoldConfig;
 
 export default scaffoldConfig;
