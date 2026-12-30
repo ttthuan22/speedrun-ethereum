@@ -16,7 +16,7 @@ contract DeployYourToken is ScaffoldETHDeploy {
      * Student TODO:
      * - Put the address you're using in the frontend here (leave address(0) to default to the deployer)
      */
-    address constant FRONTEND_ADDRESS = address(0);
+    address constant FRONTEND_ADDRESS = 0x97dc5cEB72A24C3Ab033831093D65c8972bA4bd0;
 
     /**
      * Mode switch:
