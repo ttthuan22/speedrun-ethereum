@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   31337: {
     WhitelistOracle: {
-      address: "0x29a79095352a718b3d7fe84e1f14e9f34a35598e",
+      address: "0x38381d63418ff752dba93ee018e36a6814388fa7",
       abi: [
         {
           type: "constructor",
@@ -165,10 +165,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 403,
+      deployedOnBlock: 725,
     },
     ORA: {
-      address: "0xc525e1bed21174d5615252a16ee2b283b894a318",
+      address: "0x5e388db7c3aef7dea9585fbe3c077f0c98857d0d",
       abi: [
         {
           type: "constructor",
@@ -682,10 +682,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 403,
+      deployedOnBlock: 725,
     },
     StakingOracle: {
-      address: "0xe8ecf644d9a3432dab3a0725308f265990eedca9",
+      address: "0x270fbc6a0f1007eb41863237eefb773795fd1f9c",
       abi: [
         {
           type: "constructor",
@@ -1273,6 +1273,11 @@ const deployedContracts = {
         },
         {
           type: "error",
+          name: "EmptyArray",
+          inputs: [],
+        },
+        {
+          type: "error",
           name: "IndexOutOfBounds",
           inputs: [],
         },
@@ -1343,10 +1348,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 403,
+      deployedOnBlock: 725,
     },
     OptimisticOracle: {
-      address: "0xb1527802e7800034d6887b0a99a5ad2683184b95",
+      address: "0xed28d2f9e7281a63254e6ea4894a5460e24d0450",
       abi: [
         {
           type: "constructor",
@@ -1983,10 +1988,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 403,
+      deployedOnBlock: 725,
     },
     Decider: {
-      address: "0x4c073a92b1c8fb55313102ab412fb7f1704bcbdd",
+      address: "0xa7328deaa1b585a494f055fc9bd99ea56d52cd3d",
       abi: [
         {
           type: "constructor",
@@ -2081,7 +2086,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 403,
+      deployedOnBlock: 725,
     },
   },
 } as const;
