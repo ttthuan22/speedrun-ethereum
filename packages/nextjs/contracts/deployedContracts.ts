@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   31337: {
     WhitelistOracle: {
-      address: "0x38381d63418ff752dba93ee018e36a6814388fa7",
+      address: "0x2f634917cc00a9897621cd3490327721198fa369",
       abi: [
         {
           type: "constructor",
@@ -165,10 +165,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 725,
+      deployedOnBlock: 775,
     },
     ORA: {
-      address: "0x5e388db7c3aef7dea9585fbe3c077f0c98857d0d",
+      address: "0x13f6928e5b43913b358cfb40c3ab111dc1ac213c",
       abi: [
         {
           type: "constructor",
@@ -682,10 +682,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 725,
+      deployedOnBlock: 775,
     },
     StakingOracle: {
-      address: "0x270fbc6a0f1007eb41863237eefb773795fd1f9c",
+      address: "0xd775b3e8df1c9ea0efa37af8e19cf2bc429d8de4",
       abi: [
         {
           type: "constructor",
@@ -1348,10 +1348,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 725,
+      deployedOnBlock: 775,
     },
     OptimisticOracle: {
-      address: "0xed28d2f9e7281a63254e6ea4894a5460e24d0450",
+      address: "0x7d3a31e45adfc5b5c95da3ba89625b61d448dd91",
       abi: [
         {
           type: "constructor",
@@ -1988,10 +1988,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 725,
+      deployedOnBlock: 775,
     },
     Decider: {
-      address: "0xa7328deaa1b585a494f055fc9bd99ea56d52cd3d",
+      address: "0x5094103de460df9bc1a0f2d69d6d6547cc97c050",
       abi: [
         {
           type: "constructor",
@@ -2086,7 +2086,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 725,
+      deployedOnBlock: 775,
     },
   },
 } as const;
